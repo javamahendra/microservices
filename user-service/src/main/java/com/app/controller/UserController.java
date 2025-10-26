@@ -1,0 +1,30 @@
+package com.app.controller;
+
+import com.app.dto.response.ApiResponseDto;
+import com.app.exceptions.ServiceLogicException;
+import com.app.exceptions.UserNotFoundException;
+import com.app.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/user")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @GetMapping("/exists/byId")
+    public ResponseEntity<ApiResponseDto<?>> existsUserById(@RequestParam String userId) throws ServiceLogicException {
+        return userService.existsUserById(userId);
+    }
+
+    @GetMapping("/get/byId")
+    ResponseEntity<ApiResponseDto<?>> getUserById(@RequestParam String id) throws UserNotFoundException, ServiceLogicException {
+        return userService.getUserById(id);
+    }
+
+
+}
+

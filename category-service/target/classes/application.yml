@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: category-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/FLNR12I_CATEGORY
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 9000
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    fetchRegistry: true
+    registerWithEureka: true
+  instance:
+    hostname: localhost

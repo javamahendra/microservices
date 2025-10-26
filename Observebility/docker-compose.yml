@@ -1,0 +1,149 @@
+services:
+
+  # -----------------------------
+  # Eureka Server
+  # -----------------------------
+  eureka-server:
+    container_name: eureka-server
+    build:
+      context: ../service-registry   # <-- folder containing your Dockerfile
+      dockerfile: Dockerfile
+    image: javamahendra/service-registry:s1
+    ports:
+      - "8761:8761"
+    networks:
+      - micro-network
+
+  # -----------------------------
+  # MongoDB
+  # -----------------------------
+  mongodb:
+    container_name: mongodb
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: FLNAR12_1I
+    volumes:
+      - mongodb-data:/data/db
+    restart: unless-stopped
+    networks:
+      - micro-network
+
+  # -----------------------------
+  # User Service
+  # -----------------------------
+  user-service:
+    container_name: user-service
+    build:
+      context: ../user-service   # <-- folder containing your Dockerfile
+      dockerfile: /Dockerfile
+    image: javamahendra/user-service:s1
+    ports:
+      - "9010:9010"
+    depends_on:
+      - eureka-server
+      - mongodb
+    networks:
+      - micro-network
+
+  # -----------------------------
+  # Auth Service
+  # -----------------------------
+  auth-service:
+    container_name: auth-service
+    build:
+      context: ../auth-service   # <-- folder containing your Dockerfile
+      dockerfile: Dockerfile
+    image: javamahendra/auth-service:s1
+    ports:
+      - "9000:9000"
+    depends_on:
+      - eureka-server
+      - mongodb
+    networks:
+      - micro-network
+  # -----------------------------
+  # Notify Service
+  # -----------------------------
+  notification-service:
+    container_name: notification-service
+    build:
+      context: ../notification-service   # <-- folder containing your Dockerfile
+      dockerfile: Dockerfile
+    image: javamahendra/notification-service:s1
+    ports:
+      - "9020:9020"
+    depends_on:
+      - eureka-server
+    networks:
+      - micro-network
+  # -----------------------------
+  # CART Service
+  # -----------------------------
+  cart-service:
+    container_name: cart-service
+    build:
+      context: ../cart-service   # <-- folder containing your Dockerfile
+      dockerfile: Dockerfile
+    image: javamahendra/cart-service:s1
+    ports:
+      - "9030:9030"
+    depends_on:
+      - eureka-server
+    networks:
+      - micro-network
+  # -----------------------------
+  # Category Service
+  # -----------------------------
+  category-service:
+    container_name: category-service
+    build:
+      context: ../category-service   # <-- folder containing your Dockerfile
+      dockerfile: Dockerfile
+    image: javamahendra/category-service:s1
+    ports:
+      - "9040:9040"
+    depends_on:
+      - eureka-server
+    networks:
+      - micro-network
+  # -----------------------------
+  # Order Service
+  # -----------------------------
+  order-service:
+    container_name: order-service
+    build:
+      context: ../order-service   # <-- folder containing your Dockerfile
+      dockerfile: Dockerfile
+    image: javamahendra/order-service:s1
+    ports:
+      - "9050:9050"
+    depends_on:
+      - eureka-server
+    networks:
+      - micro-network
+  # -----------------------------
+  # Product Service
+  # -----------------------------
+  product-service:
+    container_name: product-service
+    build:
+      context: ../product-service   # <-- folder containing your Dockerfile
+      dockerfile: Dockerfile
+    image: javamahendra/product-service:s1
+    ports:
+      - "9060:9060"
+    depends_on:
+      - eureka-server
+    networks:
+      - micro-network
+# -----------------------------
+# Shared network
+# -----------------------------
+networks:
+  micro-network:
+    driver: bridge
+volumes:
+  mongodb-data:
+    driver: local

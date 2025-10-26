@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: cart-service
+  data:
+    mongodb:
+      #uri: mongodb://localhost:27017/FLNR12I_CART
+      uri: mongodb://host.docker.internal:27017/ICART
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 9030
+
+eureka:
+  client:
+    serviceUrl:
+      #defaultZone: http://localhost:8761/eureka/
+      defaultZone: http://host.docker.internal:8761/eureka/
+    registerWithEureka: true
+    fetchRegistry: true
+  instance:
+    prefer-ip-address: true
